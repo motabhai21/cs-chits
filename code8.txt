@@ -1,0 +1,50 @@
+import re
+
+
+def chatbot_response(message):
+
+    text = message.lower().strip()
+
+    rules = [
+        (r"\b(hi|hello|hey)\b",
+         "Hello! How can I help you?"),
+
+        (r"\bhow are you\b",
+         "I am fine. Thank you!"),
+
+        (r"\b(your name|who are you)\b",
+         "I am a simple rule-based chatbot."),
+
+        (r"\b(help)\b",
+         "You can greet me, ask my name, or say bye."),
+
+        (r"\b(thank you|thanks)\b",
+         "You're welcome!"),
+
+        (r"\b(bye|goodbye|exit)\b",
+         "Goodbye! Have a nice day.")
+    ]
+
+    for pattern, response in rules:
+
+        if re.search(pattern, text):
+            return response
+
+    return "Sorry, I did not understand. Please try another message."
+
+
+print("Chatbot: Hello! Type 'bye' to stop.")
+
+while True:
+
+    user_message = input("You: ")
+
+    reply = chatbot_response(user_message)
+
+    print("Chatbot:", reply)
+
+    if re.search(
+        r"\b(bye|goodbye|exit)\b",
+        user_message.lower()
+    ):
+        break

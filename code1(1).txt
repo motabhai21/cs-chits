@@ -1,0 +1,39 @@
+class VacuumAgent:
+    def __init__(self, location="A"):
+        self.location = location
+
+    def act(self, environment):
+        if environment[self.location] == "Dirty":
+            return "Suck"
+        elif self.location == "A":
+            return "Right"
+        else:
+            return "Left"
+
+
+def run_vacuum_world():
+    environment = {"A": "Dirty", "B": "Dirty"}
+    agent = VacuumAgent("A")
+
+    print("Initial environment:", environment)
+
+    for step in range(6):
+        action = agent.act(environment)
+        print("Step", step + 1, "Action:", action)
+
+        if action == "Suck":
+            environment[agent.location] = "Clean"
+        elif action == "Right":
+            agent.location = "B"
+        elif action == "Left":
+            agent.location = "A"
+
+        print(environment)
+
+        if all(state == "Clean"
+               for state in environment.values()):
+            print("Both rooms are clean.")
+            break
+
+
+run_vacuum_world()
